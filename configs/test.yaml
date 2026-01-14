@@ -1,0 +1,70 @@
+# 测试配置文件：用于快速验证代码运行
+output_dir: outputs
+
+# 数据配置
+data:
+  train_file: null  # 会自动创建测试数据
+  val_file: null
+  test_file: null
+  batch_size: 2
+  num_workers: 0
+  min_peaks: 3
+  max_peaks: 10
+  mz_range: [50.0, 1000.0]
+
+# 模型配置
+model:
+  in_features: 3
+  hidden_features: 16  # 使用更小的模型
+  num_layers: 2
+  dropout: 0.1
+  pinn_constraint_weights:
+    peak_shape: 1.0
+    noise_model: 1.0
+    intensity_conservation: 1.0
+    isotope_pattern: 0.5
+
+# 训练配置
+training:
+  max_epochs: 2  # 只训练2个epoch用于测试
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  reconstruction_weight: 1.0
+  pinn_weight: 0.1
+
+  # 调度器配置
+  scheduler:
+    type: cosine
+    T_max: 100
+    eta_min: 0.000001
+
+  # 硬件配置
+  accelerator: cpu
+  devices: 1
+  strategy: auto
+
+  # 训练控制
+  log_every_n_steps: 1
+  enable_progress_bar: true
+  enable_model_summary: true
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 1
+
+  # 回调配置
+  checkpoint_dir: checkpoints
+  save_top_k: 1
+  checkpoint_every_n_epochs: 1
+
+  early_stopping: false  # 测试时关闭早停
+  patience: 20
+  min_delta: 0.0001
+
+  spectrum_visualization: false  # 测试时关闭可视化
+  viz_every_n_epochs: 10
+  viz_num_samples: 3
+
+  pinn_weight_scheduling: false  # 测试时关闭PINN权重调度
+  initial_pinn_weight: 0.1
+  final_pinn_weight: 1.0
+  pinn_warmup_epochs: 10

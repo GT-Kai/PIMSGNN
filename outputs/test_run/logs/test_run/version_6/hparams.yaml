@@ -1,0 +1,44 @@
+model_config:
+  dropout: 0.1
+  hidden_features: 64
+  in_features: 3
+  num_layers: 4
+  pinn_constraint_weights:
+    intensity_conservation: 1.0
+    isotope_pattern: 0.5
+    noise_model: 1.0
+    peak_shape: 1.0
+training_config:
+  accelerator: gpu
+  accumulate_grad_batches: 1
+  betas:
+  - 0.9
+  - 0.999
+  checkpoint_dir: checkpoints
+  checkpoint_every_n_epochs: 1
+  devices: 1
+  early_stopping: true
+  enable_model_summary: true
+  enable_progress_bar: true
+  final_pinn_weight: 1.0
+  gradient_clip_val: 1.0
+  initial_pinn_weight: 0.1
+  learning_rate: 0.001
+  log_every_n_steps: 10
+  max_epochs: 100
+  min_delta: 0.0001
+  patience: 20
+  pinn_warmup_epochs: 10
+  pinn_weight: 0.1
+  pinn_weight_scheduling: true
+  reconstruction_weight: 1.0
+  save_top_k: 3
+  scheduler:
+    T_max: 100
+    eta_min: 1.0e-06
+    type: cosine
+  spectrum_visualization: true
+  strategy: auto
+  viz_every_n_epochs: 10
+  viz_num_samples: 3
+  weight_decay: 0.0001
